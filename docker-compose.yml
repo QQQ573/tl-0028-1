@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  zoo-species-graph:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: beijing-zoo-species-graph
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
